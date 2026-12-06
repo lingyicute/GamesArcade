@@ -599,6 +599,7 @@
     .game-card[data-game="renju"] { --accent:#ffb885; --accent-rgb:255,184,133; }
     .game-card[data-game="yiqi"] { --accent:#e8c86a; --accent-rgb:232,200,106; }
     .game-card[data-game="yiklot"] { --accent:#a8e0ff; --accent-rgb:168,224,255; }
+    .game-card[data-game="yirect"] { --accent:#d4b8ff; --accent-rgb:212,184,255; }
     .game-card[data-game="flappy"] { --accent:#ffe185; --accent-rgb:255,225,133; }
     .game-card[data-game="penguins"] { --accent:#a9e8ff; --accent-rgb:169,232,255; }
     .game-card[data-game="win95"] { --accent:#9fe3cf; --accent-rgb:159,227,207; }
@@ -697,6 +698,11 @@
     .yiklot-board span.empty { background: rgba(255,255,255,.08); border: 1px dashed rgba(255,255,255,.38); box-shadow: none; color: transparent; }
     .yiklot-board span.correct { background: linear-gradient(145deg, #fff9d6, #ffe99a); color: #5a4a1a; box-shadow: 0 2px 8px rgba(255,222,100,.25), inset 0 1px 0 rgba(255,255,255,.9); }
     .yiklot-board span.hint { background: linear-gradient(145deg, #fff6e8, #ffd18a); color: #6b3f1a; border: 1px solid rgba(255,255,255,.85); box-shadow: 0 0 0 2px rgba(255,222,120,.55), 0 3px 10px rgba(80,45,10,.22), inset 0 1px 0 rgba(255,255,255,.9); }
+    .yirect-board { position: relative; z-index: 2; display: grid; width: 124px; height: 96px; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 6px; border: 1px solid rgba(255,255,255,.55); border-radius: 14px; background: rgba(54,42,92,.46); box-shadow: 0 9px 14px rgba(24,18,52,.22); transform: rotate(2deg); }
+    .yirect-board span { display: grid; min-width: 0; min-height: 0; place-items: center; border-radius: 6px; background: linear-gradient(145deg, #ffffff, #ece6ff); color: #3b2f66; font-family: var(--page-font); font-size: 11px; font-weight: 900; line-height: 1; box-shadow: 0 2px 6px rgba(24,16,66,.14), inset 0 1px 0 rgba(255,255,255,.85); }
+    .yirect-board span.empty { background: rgba(255,255,255,.08); border: 1px dashed rgba(255,255,255,.34); box-shadow: none; color: transparent; }
+    .yirect-board span.picked { background: linear-gradient(145deg, #fff9d6, #ffe99a); color: #5a4a1a; box-shadow: 0 2px 8px rgba(255,222,100,.25), inset 0 1px 0 rgba(255,255,255,.9); }
+    .yirect-board .frame { position: absolute; z-index: 3; top: 6px; left: 6px; width: calc(60% - 3px); height: calc(50% - 3px); border: 2px solid rgba(255,255,255,.92); border-radius: 8px; box-shadow: 0 0 0 2px rgba(255,222,120,.5), 0 3px 10px rgba(60,40,10,.2); pointer-events: none; }
     .flappy-scene { position: absolute; z-index: 1; inset: 0; overflow: hidden; background: linear-gradient(180deg, rgba(117,188,241,.28), rgba(255,230,157,.28)); }
     .flappy-scene .cloud { position: absolute; top: 40px; left: 19%; width: 57px; height: 17px; border-radius: 30px; background: rgba(255,255,255,.56); }
     .flappy-scene .cloud::before, .flappy-scene .cloud::after { position: absolute; bottom: 3px; content: ""; border-radius: 50%; background: inherit; }
@@ -895,7 +901,7 @@
       <span class="brand-caption">个人游戏作品陈列室</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
-      <a href="#games">星图<span class="nav-count">15</span></a>
+      <a href="#games">星图<span class="nav-count">16</span></a>
       <a href="#about">关于我</a>
     </nav>
     <button class="music-button" id="musicToggle" type="button" hidden aria-pressed="false" aria-label="开启背景音乐" title="开启背景音乐">
@@ -912,7 +918,7 @@
       <div class="hero-copy">
         <p class="eyebrow">✦ A LITTLE ARCADE OF MY GAMES ✦</p>
         <h1 class="zh" id="hero-title">来我的小宇宙<br><span class="gold">玩一会儿</span></h1>
-        <p class="hero-description">十一款 <span class="accent">Material You</span> 小游戏由我独立设计与制作，<br class="desktop-break">另有四款重制的经典游戏等你来玩。</p>
+        <p class="hero-description">十二款 <span class="accent">Material You</span> 小游戏由我独立设计与制作，<br class="desktop-break">另有四款重制的经典游戏等你来玩。</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#games">探索全部游戏 <span class="button-arrow" aria-hidden="true">↓</span></a>
           <a class="button button-secondary" href="https://github.com/lingyicute" target="_blank" rel="noopener noreferrer">逛逛 GitHub <span class="button-arrow" aria-hidden="true">↗</span></a>
@@ -932,12 +938,12 @@
             <h2 class="collection-title zh" id="collection-title">想玩什么？<br><em>这些任你选</em></h2>
           </div>
           <div class="filters" hidden role="group" aria-label="按游戏类型筛选">
-            <button class="filter-button" type="button" data-filter="all" aria-pressed="true">全部 <span class="filter-count">15</span></button>
-            <button class="filter-button" type="button" data-filter="material" aria-pressed="false">Material You <span class="filter-count">11</span></button>
+            <button class="filter-button" type="button" data-filter="all" aria-pressed="true">全部 <span class="filter-count">16</span></button>
+            <button class="filter-button" type="button" data-filter="material" aria-pressed="false">Material You <span class="filter-count">12</span></button>
             <button class="filter-button" type="button" data-filter="classic" aria-pressed="false">经典重制 <span class="filter-count">04</span></button>
           </div>
         </div>
-        <p class="filter-status" id="filterStatus" aria-live="polite">正在显示全部 15 款游戏。</p>
+        <p class="filter-status" id="filterStatus" aria-live="polite">正在显示全部 16 款游戏。</p>
 
         <section class="game-group" data-group="material" aria-labelledby="material-title">
           <div class="group-heading">
@@ -946,7 +952,7 @@
               <h3 id="material-title">Material You · 从零设计</h3>
               <p>清爽配色、柔和动效，把熟悉的玩法做得更轻盈。</p>
             </div>
-            <span class="group-count">11 GAMES · MADE BY LINGYICUTE</span>
+            <span class="group-count">12 GAMES · MADE BY LINGYICUTE</span>
           </div>
           <div class="game-grid">
             <a class="game-card" data-kind="material" data-game="match" href="https://match.92li.uk" target="_blank" rel="noopener noreferrer" aria-label="打开 YiMatches 连连看">
@@ -1125,6 +1131,20 @@
                 <div class="card-footer"><span class="game-product">YiKlot · klot.92li.uk</span><span class="card-cta">PLAY NOW <span aria-hidden="true">→</span></span></div>
               </div>
             </a>
+
+            <a class="game-card" data-kind="material" data-game="yirect" href="https://rect.92li.uk" target="_blank" rel="noopener noreferrer" aria-label="打开 YiRect 数字消消">
+              <div class="game-preview">
+                <span class="preview-name">YI RECT</span><span class="preview-spark" aria-hidden="true">✦</span>
+                <div class="yirect-board" aria-hidden="true"><span class="picked">3</span><span class="picked">2</span><span class="picked">1</span><span>7</span><span>4</span><span class="picked">2</span><span class="empty"></span><span class="picked">2</span><span>9</span><span>6</span><span>8</span><span>5</span><span>6</span><span class="empty"></span><span>3</span><span>5</span><span>7</span><span>1</span><span>8</span><span>2</span><i class="frame"></i></div>
+                <span class="mini-caption">DRAG · SUM · TEN</span>
+              </div>
+              <div class="game-info">
+                <div class="game-meta"><span>12 / NUMBER CLEAR</span><span class="launch-dot" aria-hidden="true">↗</span></div>
+                <h3>数字消消</h3>
+                <p>拖出一个方框，框内数字之和为 10 就能消除。连击越多，分数越高。</p>
+                <div class="card-footer"><span class="game-product">YiRect · rect.92li.uk</span><span class="card-cta">PLAY NOW <span aria-hidden="true">→</span></span></div>
+              </div>
+            </a>
           </div>
         </section>
 
@@ -1144,7 +1164,7 @@
                 <div class="flappy-scene" aria-hidden="true"><span class="cloud"></span><img class="flappy-bird" src="./assets/bird-upflap.png" width="34" height="24" alt=""><span class="pipe top"></span><span class="pipe bottom"></span><span class="flappy-ground"></span></div>
               </div>
               <div class="game-info">
-                <div class="game-meta"><span>12 / CLASSIC REMAKE</span><span class="launch-dot" aria-hidden="true">↗</span></div>
+                <div class="game-meta"><span>13 / CLASSIC REMAKE</span><span class="launch-dot" aria-hidden="true">↗</span></div>
                 <h3>Flappy Bird</h3>
                 <p>轻点屏幕，在一根根水管之间小心穿行。孤羽惊弦，步步惊心。</p>
                 <div class="card-footer"><span class="game-product">FlappyBird · fb.92li.uk</span><span class="card-cta">PLAY NOW <span aria-hidden="true">→</span></span></div>
@@ -1157,7 +1177,7 @@
                 <div class="penguin-scene" aria-hidden="true"><span class="ice-track"></span><span class="speed-line one"></span><span class="speed-line two"></span><img class="penguin-main" src="./assets/penguin.png" width="310" height="406" alt=""><img class="penguin-small" src="./assets/penguin.png" width="310" height="406" alt=""><span class="go-badge">GO!</span></div>
               </div>
               <div class="game-info">
-                <div class="game-meta"><span>13 / CLASSIC REMAKE</span><span class="launch-dot" aria-hidden="true">↗</span></div>
+                <div class="game-meta"><span>14 / CLASSIC REMAKE</span><span class="launch-dot" aria-hidden="true">↗</span></div>
                 <h3>Turbocharged Penguins</h3>
                 <p>经典 flash 游戏的完美网页复刻。试着指引你的企鹅直冲天际！</p>
                 <div class="card-footer"><span class="game-product">Turbocharged-Penguins · tp.92li.uk</span><span class="card-cta">PLAY NOW <span aria-hidden="true">→</span></span></div>
@@ -1176,7 +1196,7 @@
                 </div>
               </div>
               <div class="game-info">
-                <div class="game-meta"><span>14 / CLASSIC REMAKE</span><span class="launch-dot" aria-hidden="true">↗</span></div>
+                <div class="game-meta"><span>15 / CLASSIC REMAKE</span><span class="launch-dot" aria-hidden="true">↗</span></div>
                 <h3>Win95 扫雷</h3>
                 <p>凹凸的灰色窗口、红色数码管和会变脸的笑脸，把 Windows 95 的扫雷原样搬进浏览器。</p>
                 <div class="card-footer"><span class="game-product">Win95-Minesweeper · 95mines.92li.uk</span><span class="card-cta">PLAY NOW <span aria-hidden="true">→</span></span></div>
@@ -1194,7 +1214,7 @@
                 <span class="mini-caption">A MOONLIT REVERIE</span>
               </div>
               <div class="game-info">
-                <div class="game-meta"><span>15 / CLASSIC REMAKE</span><span class="launch-dot" aria-hidden="true">↗</span></div>
+                <div class="game-meta"><span>16 / CLASSIC REMAKE</span><span class="launch-dot" aria-hidden="true">↗</span></div>
                 <h3>半月历险</h3>
                 <p>Google「Half Moon」Doodle 的重制版。轻执手牌，替人间拾回散落星光。</p>
                 <div class="card-footer"><span class="game-product">HalfMoon · moon.92li.uk</span><span class="card-cta">PLAY NOW <span aria-hidden="true">→</span></span></div>
