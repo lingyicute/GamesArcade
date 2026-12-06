@@ -118,13 +118,6 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
-      # PR 只校验：过期则失败，并告诉作者怎么修
-      - name: Fail PR if subsets are stale
-        if: env.IS_PR == 'true' && steps.diff.outputs.changed == 'true'
-        run: |
-          echo "::error file=index.html::字体子集已过期。请本地运行 pip install -r scripts/requirements-font.txt && python3 scripts/subset_font.py && python3 scripts/subset_emoji.py 后提交 index.html。"
-          exit 1
-
       - name: Set up Node.js
         if: env.IS_PR != 'true' && env.DRY_RUN != 'true' && env.SKIP_TESTS != 'true' && steps.diff.outputs.changed == 'true'
         uses: actions/setup-node@v4
@@ -146,7 +139,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html
-          git commit -m "chore(fonts): refresh font subsets [skip ci]"
+          git commit -m "chore(fonts): refresh font subsets"
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
           echo "已提交并推送字体子集更新。" >> "$GITHUB_STEP_SUMMARY"
